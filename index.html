@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>笔尖世界 - 专业写作平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* ========== 顶部导航栏 ========== */
+        .top-navbar {
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 24px;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .top-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .top-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* ========== 主容器 ========== */
+        .main-wrapper {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        /* ========== 左侧导航 ========== */
+        .left-nav {
+            width: 80px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            gap: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            color: #666;
+        }
+
+        .nav-item:hover {
+            background: #f8f9fa;
+            color: #667eea;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, #f0f4ff 0%, transparent 100%);
+            border-left-color: #667eea;
+            color: #667eea;
+        }
+
+        .nav-icon {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* ========== 内容区域 ========== */
+        .content-area {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* ========== 页面容器 ========== */
+        .page {
+            display: none;
+            width: 100%;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ========== 编辑器页面 ========== */
+        .editor-page {
+            display: none;
+            width: 100%;
+        }
+
+        .editor-page.active {
+            display: flex;
+        }
+
+        .chapter-sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .chapter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .chapter-header h3 {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .add-chapter-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .add-chapter-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .chapter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chapter-item {
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chapter-item:hover {
+            background: #e9ecef;
+            border-left-color: #667eea;
+        }
+
+        .chapter-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-left-color: #fff;
+        }
+
+        .chapter-icon {
+            font-size: 16px;
+        }
+
+        .chapter-title {
+            flex: 1;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .editor-main {
+            flex: 1;
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-toolbar {
+            padding: 20px 30px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #fafafa;
+        }
+
+        .editor-title-input {
+            width: 100%;
+            border: none;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            background: transparent;
+            outline: none;
+            padding: 10px 0;
+        }
+
+        .editor-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .main-editor {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            line-height: 2;
+            resize: none;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+        }
+
+        .editor-stats {
+            padding: 15px 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* ========== 工具页面卡片 ========== */
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .tool-card:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .tool-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tool-icon-big {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .tool-card-title {
+            flex: 1;
+        }
+
+        .tool-card-title h3 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .tool-card-title p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(17, 153, 142, 0.4);
+        }
+
+        /* ========== 结果区域 ========== */
+        .result-area {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        /* ========== 书籍列表 ========== */
+        .book-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .book-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .book-rank {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .book-rank.top3 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .book-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .book-meta {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .book-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* ========== 平台标签页 ========== */
+        .platform-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .platform-tab {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .platform-tab:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .platform-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .platform-content {
+            display: none;
+        }
+
+        .platform-content.active {
+            display: block;
+        }
+
+        /* ========== 元素标签 ========== */
+        .element-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .element-tag {
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+            color: #666;
+            user-select: none;
+        }
+
+        .element-tag:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+
+        .element-tag.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .idea-result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .idea-result-card h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .idea-result-card p {
+            margin-bottom: 10px;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .idea-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .idea-meta-item {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        /* ========== 拆书页面横置布局 ========== */
+        .book-layout {
+            display: flex;
+            gap: 20px;
+            height: 100%;
+            transition: all 0.5s ease;
+        }
+
+        .book-left {
+            flex: 1;
+            overflow-y: auto;
+            transition: all 0.5s ease;
+        }
+
+        /* 拆书后左侧缩小到2/3 */
+        .book-layout.analyzing .book-left {
+            flex: 0 0 66.66%;
+            width: 66.66%;
+        }
+
+        .book-right {
+            flex: 0;
+            width: 0;
+            overflow-y: auto;
+            transition: all 0.5s ease;
+            position: relative;
+            opacity: 0;
+        }
+
+        /* 拆书前右侧隐藏 */
+        .book-right.collapsed {
+            flex: 0;
+            width: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        /* 拆书后右侧展开占1/3 */
+        .book-layout.analyzing .book-right {
+            flex: 0 0 33.33%;
+            width: 33.33%;
+            opacity: 1;
+        }
+
+        .book-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .book-panel-header {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .book-panel-header h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .book-panel-header p {
+            font-size: 13px;
+            color: #999;
+            margin: 0;
+        }
+
+        .rank-tabs, .channel-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .rank-tab, .channel-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            background: white;
+        }
+
+        .rank-tab:hover, .channel-tab:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .rank-tab.active, .channel-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .book-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .book-item {
+            position: relative;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .book-item.selected {
+            border: 3px solid #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .book-cover-text {
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            padding: 10px;
+            line-height: 1.4;
+            max-height: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+        }
+
+        .book-rank-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #667eea;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .book-item-info {
+            padding: 8px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .book-item-title {
+            font-weight: 600;
+            color: #333;
+            font-size: 12px;
+            line-height: 1.3;
+            margin-bottom: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .book-item-meta {
+            font-size: 10px;
+            color: #999;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .book-item-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+            margin-top: 4px;
+        }
+
+        .book-tag-mini {
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+        }
+
+        .divider {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .filter-tag {
+            padding: 6px 14px;
+            background: white;
+            border: 1.5px solid #d0d0d0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 12px;
+            color: #666;
+            user-select: none;
+        }
+
+        .filter-tag:hover {
+            border-color: #667eea;
+            transform: translateY(-1px);
+        }
+
+        .filter-tag.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        .book-analysis-content {
+            min-height: 500px;
+            position: relative;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 100px 20px;
+            color: #999;
+        }
+
+        .empty-state h4 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .close-analysis-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            color: #666;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .close-analysis-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.1);
+        }
+
+        /* ========== 模态框 ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-radius: 0 0 20px 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .left-nav {
+                width: 60px;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .chapter-sidebar {
+                width: 200px;
+            }
+        }
+
+        /* ========== 滚动条 ========== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        /* ========== 加载动画 ========== */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="top-navbar">
+        <div class="logo">
+            <div class="logo-icon">✨</div>
+            <span>笔尖世界</span>
+        </div>
+        <div class="top-actions">
+            <button class="top-btn" onclick="saveProject()">💾 保存项目</button>
+            <button class="top-btn" onclick="exportProject()">📤 导出项目</button>
+            <button class="top-btn" onclick="setGoal()">🎯 设置目标</button>
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="main-wrapper">
+        <!-- 左侧导航 -->
+        <div class="left-nav">
+            <div class="nav-item active" onclick="switchPage('editor')">
+                <div class="nav-icon">✍️</div>
+                <div class="nav-label">写作</div>
+            </div>
+            <div class="nav-item" onclick="switchPage('ai')">
+                <div class="nav-icon">🤖</div>
+                <div class="nav-label">AI助手</div>
+            </div>
+            <div class="nav-item" onclick="switchPage('drama')">
+                <div class="nav-icon">📺</div>
+                <div class="nav-label">短剧</div>
+            </div>
+            <div class="nav-item" onclick="switchPage('comic')">
+                <div class="nav-icon">🎨</div>
+                <div class="nav-label">漫剧</div>
+            </div>
+            <div class="nav-item" onclick="switchPage('idea')">
+                <div class="nav-icon">💡</div>
+                <div class="nav-label">脑洞</div>
+            </div>
+            <div class="nav-item" onclick="switchPage('book')">
+                <div class="nav-icon">📚</div>
+                <div class="nav-label">拆书</div>
+            </div>
+            <div class="nav-item" onclick="switchPage('material')">
+                <div class="nav-icon">📦</div>
+                <div class="nav-label">素材库</div>
+            </div>
+            <div class="nav-item" onclick="switchPage('stats')">
+                <div class="nav-icon">📊</div>
+                <div class="nav-label">统计</div>
+            </div>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="content-area">
+            <!-- 编辑器页面 -->
+            <div class="editor-page active" id="page-editor">
+                <div class="chapter-sidebar">
+                    <div class="chapter-header">
+                        <h3>📑 章节列表</h3>
+                        <button class="add-chapter-btn" onclick="addChapter()">+</button>
+                    </div>
+                    <div class="chapter-list" id="chapterList">
+                        <!-- 章节列表将动态生成 -->
+                    </div>
+                </div>
+                <div class="editor-main">
+                    <div class="editor-toolbar">
+                        <input type="text" class="editor-title-input" id="chapterTitle" placeholder="输入章节标题...">
+                    </div>
+                    <div class="editor-content">
+                        <textarea class="main-editor" id="mainEditor" placeholder="开始你的创作..."></textarea>
+                    </div>
+                    <div class="editor-stats">
+                        <span>📝 当前字数：<strong id="currentWords">0</strong></span>
+                        <span>✅ 今日目标：<strong id="todayWords">0</strong> / <strong id="dailyGoal">3000</strong></span>
+                        <span>⏱️ 写作时长：<strong id="writingTime">0</strong>分钟</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI助手页面 -->
+            <div class="page" id="page-ai">
+                <div class="tool-card">
+                    <div class="tool-card-header">
+                        <div class="tool-icon-big">✍️</div>
+                        <div class="tool-card-title">
+                            <h3>智能续写</h3>
+                            <p>根据当前内容智能续写下一段</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="aiContinue()">🚀 开始续写</button>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-card-header">
+                        <div class="tool-icon-big">📖</div>
+                        <div class="tool-card-title">
+                            <h3>生成章节</h3>
+                            <p>AI自动生成完整章节内容</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="aiGenerateChapter()">📝 生成章节</button>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-card-header">
+                        <div class="tool-icon-big">👤</div>
+                        <div class="tool-card-title">
+                            <h3>生成人设</h3>
+                            <p>创建具象化人物设定（无AI味）</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="aiGenerateCharacter()">👥 生成人设</button>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-card-header">
+                        <div class="tool-icon-big">📚</div>
+                        <div class="tool-card-title">
+                            <h3>拆书分析</h3>
+                            <p>分析选中文本的套路和技巧</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="aiAnalyze()">🔍 分析文本</button>
+                </div>
+            </div>
+
+            <!-- 短剧工具页面 -->
+            <div class="page" id="page-drama">
+                <div class="tool-card">
+                    <div class="tool-card-header">
+                        <div class="tool-icon-big">📺</div>
+                        <div class="tool-card-title">
+                            <h3>短剧脚本生成器</h3>
+                            <p>一键生成3-8场景的完整短剧剧本</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">📌 短剧主题</label>
+                        <select id="drama-theme" class="form-control">
+                            <option>都市逆袭</option>
+                            <option>霸总回归</option>
+                            <option>赘婿崛起</option>
+                            <option>真千金归来</option>
+                            <option>神医下山</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">✏️ 主角名字</label>
+                        <input type="text" id="drama-keyword" class="form-control" placeholder="如：林峰、陈雪">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">🎬 场景数量</label>
+                        <input type="number" id="scene-count" class="form-control" min="3" max="8" value="5">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="generateDrama()" style="width: 100%;">🎬 生成短剧剧本</button>
+
+                    <div class="result-area" id="drama-result"></div>
+                </div>
+            </div>
+
+            <!-- 漫剧工具页面 -->
+            <div class="page" id="page-comic">
+                <div class="tool-card">
+                    <div class="tool-card-header">
+                        <div class="tool-icon-big">🎨</div>
+                        <div class="tool-card-title">
+                            <h3>漫剧脚本生成器</h3>
+                            <p>专业分镜脚本，包含画面、动作、对话、特效</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">🎭 漫剧风格</label>
+                        <select id="comic-theme" class="form-control">
+                            <option>热血战斗</option>
+                            <option>悬疑推理</option>
+                            <option>校园恋爱</option>
+                            <option>奇幻冒险</option>
+                            <option>都市职场</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">✏️ 主角名字</label>
+                        <input type="text" id="comic-keyword" class="form-control" placeholder="如：小明">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">🖼️ 分镜数量</label>
+                        <input type="number" id="panel-count" class="form-control" min="4" max="12" value="8">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="generateComic()" style="width: 100%;">🖼️ 生成漫剧脚本</button>
+
+                    <div class="result-area" id="comic-result"></div>
+                </div>
+            </div>
+
+            <!-- 爆款脑洞生成页面 -->
+            <div class="page" id="page-idea">
+                <div class="tool-card">
+                    <div class="tool-card-header">
+                        <div class="tool-icon-big">💡</div>
+                        <div class="tool-card-title">
+                            <h3>爆款脑洞生成器</h3>
+                            <p>根据平台特性和元素标签，生成新颖创意脑洞</p>
+                        </div>
+                    </div>
+
+                    <!-- 平台选择标签 -->
+                    <div class="platform-tabs">
+                        <div class="platform-tab active" onclick="switchPlatform('fanqie')">🍅 番茄小说</div>
+                        <div class="platform-tab" onclick="switchPlatform('qidian')">📖 起点中文网</div>
+                        <div class="platform-tab" onclick="switchPlatform('jinjiang')">💝 晋江文学城</div>
+                        <div class="platform-tab" onclick="switchPlatform('qimao')">🐱 七猫小说</div>
+                        <div class="platform-tab" onclick="switchPlatform('zongheng')">⚔️ 纵横中文网</div>
+                        <div class="platform-tab" onclick="switchPlatform('17k')">📚 17K小说网</div>
+                    </div>
+
+                    <!-- 番茄小说平台 -->
+                    <div class="platform-content active" id="platform-fanqie">
+                        <h4 style="margin-bottom: 15px; color: #333;">🍅 番茄小说 - 快节奏爽文</h4>
+
+                        <div class="form-group">
+                            <label class="form-label">📌 题材类型</label>
+                            <select id="fanqie-genre" class="form-control">
+                                <option>都市</option>
+                                <option>玄幻</option>
+                                <option>赘婿</option>
+                                <option>神医</option>
+                                <option>重生</option>
+                                <option>穿越</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">🎭 风格元素（可多选）</label>
+                            <div class="element-tags">
+                                <div class="element-tag" onclick="toggleTag(this)">爆笑</div>
+                                <div class="element-tag" onclick="toggleTag(this)">恐怖</div>
+                                <div class="element-tag" onclick="toggleTag(this)">悬疑</div>
+                                <div class="element-tag" onclick="toggleTag(this)">腹黑</div>
+                                <div class="element-tag" onclick="toggleTag(this)">中二</div>
+                                <div class="element-tag" onclick="toggleTag(this)">打脸</div>
+                                <div class="element-tag" onclick="toggleTag(this)">装逼</div>
+                                <div class="element-tag" onclick="toggleTag(this)">逆袭</div>
+                                <div class="element-tag" onclick="toggleTag(this)">复仇</div>
+                                <div class="element-tag" onclick="toggleTag(this)">系统</div>
+                                <div class="element-tag" onclick="toggleTag(this)">签到</div>
+                                <div class="element-tag" onclick="toggleTag(this)">美女</div>
+                                <div class="element-tag" onclick="toggleTag(this)">团宠</div>
+                                <div class="element-tag" onclick="toggleTag(this)">扮猪吃虎</div>
+                                <div class="element-tag" onclick="toggleTag(this)">身份反转</div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="generateIdea('fanqie')" style="width: 100%;">💡 生成番茄爆款脑洞</button>
+                    </div>
+
+                    <!-- 起点中文网平台 -->
+                    <div class="platform-content" id="platform-qidian">
+                        <h4 style="margin-bottom: 15px; color: #333;">📖 起点中文网 - 传统升级流</h4>
+
+                        <div class="form-group">
+                            <label class="form-label">📌 题材类型</label>
+                            <select id="qidian-genre" class="form-control">
+                                <option>玄幻</option>
+                                <option>仙侠</option>
+                                <option>都市</option>
+                                <option>科幻</option>
+                                <option>游戏</option>
+                                <option>历史</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">🎭 风格元素（可多选）</label>
+                            <div class="element-tags">
+                                <div class="element-tag" onclick="toggleTag(this)">热血</div>
+                                <div class="element-tag" onclick="toggleTag(this)">稳健</div>
+                                <div class="element-tag" onclick="toggleTag(this)">权谋</div>
+                                <div class="element-tag" onclick="toggleTag(this)">战争</div>
+                                <div class="element-tag" onclick="toggleTag(this)">种田</div>
+                                <div class="element-tag" onclick="toggleTag(this)">修仙</div>
+                                <div class="element-tag" onclick="toggleTag(this)">炼丹</div>
+                                <div class="element-tag" onclick="toggleTag(this)">收徒</div>
+                                <div class="element-tag" onclick="toggleTag(this)">建立势力</div>
+                                <div class="element-tag" onclick="toggleTag(this)">智斗</div>
+                                <div class="element-tag" onclick="toggleTag(this)">宗门</div>
+                                <div class="element-tag" onclick="toggleTag(this)">天才</div>
+                                <div class="element-tag" onclick="toggleTag(this)">废柴</div>
+                                <div class="element-tag" onclick="toggleTag(this)">异火</div>
+                                <div class="element-tag" onclick="toggleTag(this)">神器</div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="generateIdea('qidian')" style="width: 100%;">💡 生成起点爆款脑洞</button>
+                    </div>
+
+                    <!-- 晋江文学城平台 -->
+                    <div class="platform-content" id="platform-jinjiang">
+                        <h4 style="margin-bottom: 15px; color: #333;">💝 晋江文学城 - 感情细腻</h4>
+
+                        <div class="form-group">
+                            <label class="form-label">📌 题材类型</label>
+                            <select id="jinjiang-genre" class="form-control">
+                                <option>现代言情</option>
+                                <option>古代言情</option>
+                                <option>幻想言情</option>
+                                <option>纯爱</option>
+                                <option>百合</option>
+                                <option>无CP</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">🎭 风格元素（可多选）</label>
+                            <div class="element-tags">
+                                <div class="element-tag" onclick="toggleTag(this)">甜宠</div>
+                                <div class="element-tag" onclick="toggleTag(this)">虐恋</div>
+                                <div class="element-tag" onclick="toggleTag(this)">救赎</div>
+                                <div class="element-tag" onclick="toggleTag(this)">治愈</div>
+                                <div class="element-tag" onclick="toggleTag(this)">暗恋</div>
+                                <div class="element-tag" onclick="toggleTag(this)">破镜重圆</div>
+                                <div class="element-tag" onclick="toggleTag(this)">先婚后爱</div>
+                                <div class="element-tag" onclick="toggleTag(this)">娱乐圈</div>
+                                <div class="element-tag" onclick="toggleTag(this)">豪门</div>
+                                <div class="element-tag" onclick="toggleTag(this)">校园</div>
+                                <div class="element-tag" onclick="toggleTag(this)">青梅竹马</div>
+                                <div class="element-tag" onclick="toggleTag(this)">天作之合</div>
+                                <div class="element-tag" onclick="toggleTag(this)">强强</div>
+                                <div class="element-tag" onclick="toggleTag(this)">美人受</div>
+                                <div class="element-tag" onclick="toggleTag(this)">忠犬攻</div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="generateIdea('jinjiang')" style="width: 100%;">💡 生成晋江爆款脑洞</button>
+                    </div>
+
+                    <!-- 七猫小说平台 -->
+                    <div class="platform-content" id="platform-qimao">
+                        <h4 style="margin-bottom: 15px; color: #333;">🐱 七猫小说 - 接地气爽文</h4>
+
+                        <div class="form-group">
+                            <label class="form-label">📌 题材类型</label>
+                            <select id="qimao-genre" class="form-control">
+                                <option>都市生活</option>
+                                <option>赘婿</option>
+                                <option>神豪</option>
+                                <option>重生</option>
+                                <option>军事</option>
+                                <option>乡村</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">🎭 风格元素（可多选）</label>
+                            <div class="element-tags">
+                                <div class="element-tag" onclick="toggleTag(this)">接地气</div>
+                                <div class="element-tag" onclick="toggleTag(this)">装穷</div>
+                                <div class="element-tag" onclick="toggleTag(this)">身份反转</div>
+                                <div class="element-tag" onclick="toggleTag(this)">隐藏大佬</div>
+                                <div class="element-tag" onclick="toggleTag(this)">首富</div>
+                                <div class="element-tag" onclick="toggleTag(this)">战神</div>
+                                <div class="element-tag" onclick="toggleTag(this)">神医</div>
+                                <div class="element-tag" onclick="toggleTag(this)">赘婿</div>
+                                <div class="element-tag" onclick="toggleTag(this)">岳母</div>
+                                <div class="element-tag" onclick="toggleTag(this)">打脸</div>
+                                <div class="element-tag" onclick="toggleTag(this)">装逼</div>
+                                <div class="element-tag" onclick="toggleTag(this)">霸气</div>
+                                <div class="element-tag" onclick="toggleTag(this)">护短</div>
+                                <div class="element-tag" onclick="toggleTag(this)">宠妻</div>
+                                <div class="element-tag" onclick="toggleTag(this)">撩妹</div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="generateIdea('qimao')" style="width: 100%;">💡 生成七猫爆款脑洞</button>
+                    </div>
+
+                    <!-- 纵横中文网平台 -->
+                    <div class="platform-content" id="platform-zongheng">
+                        <h4 style="margin-bottom: 15px; color: #333;">⚔️ 纵横中文网 - 硬核历史</h4>
+
+                        <div class="form-group">
+                            <label class="form-label">📌 题材类型</label>
+                            <select id="zongheng-genre" class="form-control">
+                                <option>历史</option>
+                                <option>军事</option>
+                                <option>玄幻</option>
+                                <option>仙侠</option>
+                                <option>科幻</option>
+                                <option>武侠</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">🎭 风格元素（可多选）</label>
+                            <div class="element-tags">
+                                <div class="element-tag" onclick="toggleTag(this)">权谋</div>
+                                <div class="element-tag" onclick="toggleTag(this)">战争</div>
+                                <div class="element-tag" onclick="toggleTag(this)">谋略</div>
+                                <div class="element-tag" onclick="toggleTag(this)">争霸</div>
+                                <div class="element-tag" onclick="toggleTag(this)">三国</div>
+                                <div class="element-tag" onclick="toggleTag(this)">明朝</div>
+                                <div class="element-tag" onclick="toggleTag(this)">清朝</div>
+                                <div class="element-tag" onclick="toggleTag(this)">架空</div>
+                                <div class="element-tag" onclick="toggleTag(this)">穿越</div>
+                                <div class="element-tag" onclick="toggleTag(this)">统一</div>
+                                <div class="element-tag" onclick="toggleTag(this)">发展</div>
+                                <div class="element-tag" onclick="toggleTag(this)">科技</div>
+                                <div class="element-tag" onclick="toggleTag(this)">军团</div>
+                                <div class="element-tag" onclick="toggleTag(this)">帝王</div>
+                                <div class="element-tag" onclick="toggleTag(this)">名将</div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="generateIdea('zongheng')" style="width: 100%;">💡 生成纵横爆款脑洞</button>
+                    </div>
+
+                    <!-- 17K小说网平台 -->
+                    <div class="platform-content" id="platform-17k">
+                        <h4 style="margin-bottom: 15px; color: #333;">📚 17K小说网 - 多元化</h4>
+
+                        <div class="form-group">
+                            <label class="form-label">📌 题材类型</label>
+                            <select id="17k-genre" class="form-control">
+                                <option>都市</option>
+                                <option>玄幻</option>
+                                <option>仙侠</option>
+                                <option>科幻</option>
+                                <option>游戏</option>
+                                <option>二次元</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">🎭 风格元素（可多选）</label>
+                            <div class="element-tags">
+                                <div class="element-tag" onclick="toggleTag(this)">轻松</div>
+                                <div class="element-tag" onclick="toggleTag(this)">搞笑</div>
+                                <div class="element-tag" onclick="toggleTag(this)">日常</div>
+                                <div class="element-tag" onclick="toggleTag(this)">无敌</div>
+                                <div class="element-tag" onclick="toggleTag(this)">沙雕</div>
+                                <div class="element-tag" onclick="toggleTag(this)">吐槽</div>
+                                <div class="element-tag" onclick="toggleTag(this)">穿书</div>
+                                <div class="element-tag" onclick="toggleTag(this)">快穿</div>
+                                <div class="element-tag" onclick="toggleTag(this)">无限流</div>
+                                <div class="element-tag" onclick="toggleTag(this)">综漫</div>
+                                <div class="element-tag" onclick="toggleTag(this)">同人</div>
+                                <div class="element-tag" onclick="toggleTag(this)">变身</div>
+                                <div class="element-tag" onclick="toggleTag(this)">宠物</div>
+                                <div class="element-tag" onclick="toggleTag(this)">美食</div>
+                                <div class="element-tag" onclick="toggleTag(this)">学霸</div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="generateIdea('17k')" style="width: 100%;">💡 生成17K爆款脑洞</button>
+                    </div>
+
+                    <!-- 结果显示区域 -->
+                    <div class="result-area" id="idea-result"></div>
+                </div>
+            </div>
+
+            <!-- 拆书页面 - 横置布局 -->
+            <div class="page" id="page-book">
+                <div class="book-layout">
+                    <!-- 左侧：榜单和输入区 -->
+                    <div class="book-left">
+                        <div class="book-panel">
+                            <div class="book-panel-header">
+                                <h3>📚 番茄小说榜单</h3>
+                                <p>选择榜单或输入链接/上传文件进行拆书</p>
+                            </div>
+
+                            <!-- 榜单类型选择 -->
+                            <div class="form-group">
+                                <label class="form-label">📊 榜单类型</label>
+                                <div class="rank-tabs">
+                                    <div class="rank-tab active" onclick="switchRankType('hot')">🔥 热门榜</div>
+                                    <div class="rank-tab" onclick="switchRankType('new')">✨ 新书榜</div>
+                                    <div class="rank-tab" onclick="switchRankType('bestseller')">📈 畅销榜</div>
+                                </div>
+                            </div>
+
+                            <!-- 频道选择 -->
+                            <div class="form-group">
+                                <label class="form-label">👥 阅读频道</label>
+                                <div class="channel-tabs">
+                                    <div class="channel-tab active" onclick="switchChannel('all')">全部</div>
+                                    <div class="channel-tab" onclick="switchChannel('male')">男频</div>
+                                    <div class="channel-tab" onclick="switchChannel('female')">女频</div>
+                                </div>
+                            </div>
+
+                            <!-- 元素标签筛选 -->
+                            <div class="form-group">
+                                <label class="form-label">🏷️ 元素标签筛选（可多选）</label>
+                                <div class="filter-tags" id="filter-tags">
+                                    <!-- 动态生成 -->
+                                </div>
+                                <button class="btn btn-secondary" onclick="clearTagFilters()" style="width: 100%; margin-top: 10px; font-size: 12px;">清除筛选</button>
+                            </div>
+
+                            <!-- 榜单小说列表 -->
+                            <div class="form-group">
+                                <label class="form-label">📖 榜单小说 <span id="book-count-display" style="font-size: 12px; color: #999;"></span></label>
+                                <div class="book-list" id="book-rank-list">
+                                    <!-- 动态生成 -->
+                                </div>
+                            </div>
+
+                            <div class="divider">或</div>
+
+                            <!-- 链接输入 -->
+                            <div class="form-group">
+                                <label class="form-label">🔗 输入小说链接</label>
+                                <input type="text" id="book-url-input" class="form-control" placeholder="粘贴番茄小说链接...">
+                                <button class="btn btn-secondary" onclick="fetchBookFromUrl()" style="width: 100%; margin-top: 10px;">抓取小说内容</button>
+                            </div>
+
+                            <div class="divider">或</div>
+
+                            <!-- 文件上传 -->
+                            <div class="form-group">
+                                <label class="form-label">📄 上传TXT文件</label>
+                                <input type="file" id="book-file-upload" accept=".txt" class="form-control" onchange="loadBookFile()">
+                            </div>
+
+                            <div class="divider">或</div>
+
+                            <!-- 文本粘贴 -->
+                            <div class="form-group">
+                                <label class="form-label">📝 粘贴小说内容</label>
+                                <textarea id="custom-book-content" class="form-control" rows="6" placeholder="粘贴完整小说内容...支持全文本分析"></textarea>
+                                <p style="font-size: 12px; color: #999; margin-top: 8px;">当前字数：<strong id="book-content-count">0</strong></p>
+                            </div>
+
+                            <button class="btn btn-primary" onclick="analyzeFullBook()" style="width: 100%; height: 50px; font-size: 16px; font-weight: bold;">
+                                📖 开始深度拆书
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：拆书分析结果 -->
+                    <div class="book-right collapsed">
+                        <div class="book-panel">
+                            <div class="book-panel-header">
+                                <h3>📊 拆书分析报告</h3>
+                                <p>全文本深度分析结果</p>
+                            </div>
+                            <div class="book-analysis-content" id="book-analysis-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 素材库页面 -->
+            <div class="page" id="page-material">
+                <div class="tool-card">
+                    <div class="tool-card-header">
+                        <div class="tool-icon-big">📦</div>
+                        <div class="tool-card-title">
+                            <h3>素材库</h3>
+                            <p>管理你的创作素材、人设、场景等</p>
+                        </div>
+                        <button class="btn btn-success" onclick="addMaterial()">+ 添加素材</button>
+                    </div>
+
+                    <div id="materialList">
+                        <!-- 素材列表 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 统计页面 -->
+            <div class="page" id="page-stats">
+                <div class="tool-card">
+                    <div class="tool-card-header">
+                        <div class="tool-icon-big">📊</div>
+                        <div class="tool-card-title">
+                            <h3>写作统计</h3>
+                            <p>查看你的写作数据和进度</p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+                        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px; text-align: center;">
+                            <div style="font-size: 36px; font-weight: bold;" id="totalWords">0</div>
+                            <div style="font-size: 14px; opacity: 0.9; margin-top: 10px;">总字数</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 25px; border-radius: 15px; text-align: center;">
+                            <div style="font-size: 36px; font-weight: bold;" id="totalChapters">1</div>
+                            <div style="font-size: 14px; opacity: 0.9; margin-top: 10px;">章节数</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; padding: 25px; border-radius: 15px; text-align: center;">
+                            <div style="font-size: 36px; font-weight: bold;">500</div>
+                            <div style="font-size: 14px; opacity: 0.9; margin-top: 10px;">字/小时</div>
+                        </div>
+                    </div>
+
+                    <div style="background: white; padding: 25px; border-radius: 15px; border: 2px solid #e0e0e0;">
+                        <h4 style="margin-bottom: 15px;">📈 今日目标进度</h4>
+                        <div style="background: #e0e0e0; height: 30px; border-radius: 15px; overflow: hidden; margin-bottom: 10px;">
+                            <div id="dailyProgress" style="background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); height: 100%; width: 0%; transition: width 0.3s;"></div>
+                        </div>
+                        <p style="font-size: 14px; color: #666;">已完成：<strong id="dailyWritten">0</strong> / <strong id="statsGoal">3000</strong> 字</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div class="modal" id="aiModal">
+        <div class="modal-content">
+            <div class="modal-header" id="modalTitle">AI功能</div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="星月引擎.js"></script>
+    <script>
+        // 页面切换
+        function switchPage(pageName) {
+            // 更新导航状态
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.editor-page').forEach(page => page.classList.remove('active'));
+
+            // 显示目标页面
+            if (pageName === 'editor') {
+                document.getElementById('page-editor').classList.add('active');
+            } else {
+                document.getElementById('page-' + pageName).classList.add('active');
+            }
+        }
+
+        // 页面加载时初始化
+        window.addEventListener('load', function() {
+            loadBookList();
+            renderChapterList();
+            updateWordCount();
+        });
+
+        // 渲染章节列表
+        function renderChapterList() {
+            const list = document.getElementById('chapterList');
+            if (!list) return;
+
+            let html = '';
+            APP.project.chapters.forEach((ch, i) => {
+                const active = i === APP.current.chapterIndex ? 'active' : '';
+                html += `
+                    <div class="chapter-item ${active}" onclick="selectChapterNew(${i})">
+                        <span class="chapter-icon">📄</span>
+                        <span class="chapter-title">${ch.title}</span>
+                    </div>
+                `;
+            });
+
+            list.innerHTML = html;
+        }
+
+        function selectChapterNew(index) {
+            saveCurrentChapter();
+            APP.current.chapterIndex = index;
+            renderChapterList();
+            loadChapter(index);
+        }
+
+        // 实时更新字数统计
+        setInterval(() => {
+            const editor = document.getElementById('mainEditor');
+            if (editor) {
+                const count = editor.value.length;
+                const currentWordsEl = document.getElementById('currentWords');
+                if (currentWordsEl) currentWordsEl.textContent = count;
+
+                const totalWordsEl = document.getElementById('totalWords');
+                if (totalWordsEl) totalWordsEl.textContent = APP.stats.totalWords || 0;
+
+                const totalChaptersEl = document.getElementById('totalChapters');
+                if (totalChaptersEl) totalChaptersEl.textContent = APP.project.chapters.length;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
